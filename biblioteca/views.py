@@ -1,3 +1,8 @@
+from datetime import date
+
+from rest_framework import status
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 
 from .models import Autor, Categoria, Emprestimo, Leitor, Livro
@@ -33,3 +38,18 @@ class LeitorViewSet(ModelViewSet):
 class EmprestimoViewSet(ModelViewSet):
     queryset = Emprestimo.objects.select_related("livro", "leitor")
     serializer_class = EmprestimoSerializer
+
+    @action(detail=True, methods=["post"])
+    def devolver(self, request, pk=None):
+        emprestimo = self.get_object()
+
+        if emprestimo.devolvido:
+            return Response(
+                {"detail": "Este empréstimo já foi devolvido."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        emprestimo.data_devolucao = date.today()
+        emprestimo.save()
+
+        return Response(self.get_serializer(emprestimo).data, status=status.HTTP_200_OK)
