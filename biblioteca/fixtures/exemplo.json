@@ -1,0 +1,238 @@
+[
+{
+  "model": "biblioteca.autor",
+  "pk": 1,
+  "fields": {
+    "nome": "Stephen King",
+    "nacionalidade": "",
+    "data_nascimento": null
+  }
+},
+{
+  "model": "biblioteca.autor",
+  "pk": 2,
+  "fields": {
+    "nome": "JK Rowling",
+    "nacionalidade": "",
+    "data_nascimento": null
+  }
+},
+{
+  "model": "biblioteca.autor",
+  "pk": 3,
+  "fields": {
+    "nome": "Machado de Assis",
+    "nacionalidade": "",
+    "data_nascimento": null
+  }
+},
+{
+  "model": "biblioteca.autor",
+  "pk": 4,
+  "fields": {
+    "nome": "Ernest Heminghway",
+    "nacionalidade": "",
+    "data_nascimento": null
+  }
+},
+{
+  "model": "biblioteca.autor",
+  "pk": 5,
+  "fields": {
+    "nome": "Dostoievski",
+    "nacionalidade": "",
+    "data_nascimento": null
+  }
+},
+{
+  "model": "biblioteca.autor",
+  "pk": 6,
+  "fields": {
+    "nome": "Franz Kafka",
+    "nacionalidade": "",
+    "data_nascimento": null
+  }
+},
+{
+  "model": "biblioteca.categoria",
+  "pk": 1,
+  "fields": {
+    "nome": "Romance",
+    "descricao": ""
+  }
+},
+{
+  "model": "biblioteca.categoria",
+  "pk": 2,
+  "fields": {
+    "nome": "Poesia",
+    "descricao": ""
+  }
+},
+{
+  "model": "biblioteca.categoria",
+  "pk": 3,
+  "fields": {
+    "nome": "Biografia",
+    "descricao": ""
+  }
+},
+{
+  "model": "biblioteca.categoria",
+  "pk": 4,
+  "fields": {
+    "nome": "Suspense",
+    "descricao": ""
+  }
+},
+{
+  "model": "biblioteca.categoria",
+  "pk": 5,
+  "fields": {
+    "nome": "Policial",
+    "descricao": ""
+  }
+},
+{
+  "model": "biblioteca.livro",
+  "pk": 1,
+  "fields": {
+    "titulo": "Harry Potter e o Cálice de Fogo",
+    "isbn": "1234567898765",
+    "ano_publicacao": 2005,
+    "editora": "Rocco",
+    "total_exemplares": 1,
+    "autor": 2,
+    "categoria": 1
+  }
+},
+{
+  "model": "biblioteca.livro",
+  "pk": 2,
+  "fields": {
+    "titulo": "O Iluminado",
+    "isbn": "1476578545673",
+    "ano_publicacao": 1989,
+    "editora": "Companhia das Letras",
+    "total_exemplares": 1,
+    "autor": 1,
+    "categoria": 4
+  }
+},
+{
+  "model": "biblioteca.livro",
+  "pk": 3,
+  "fields": {
+    "titulo": "O velho e o mar",
+    "isbn": "1324365767564",
+    "ano_publicacao": 1935,
+    "editora": "Rocco",
+    "total_exemplares": 1,
+    "autor": 4,
+    "categoria": 1
+  }
+},
+{
+  "model": "biblioteca.livro",
+  "pk": 4,
+  "fields": {
+    "titulo": "Cartas ao pai",
+    "isbn": "9847539123456",
+    "ano_publicacao": 1905,
+    "editora": "Manjuba",
+    "total_exemplares": 1,
+    "autor": 6,
+    "categoria": 3
+  }
+},
+{
+  "model": "biblioteca.livro",
+  "pk": 5,
+  "fields": {
+    "titulo": "Dom Casmurro",
+    "isbn": "7654834567123",
+    "ano_publicacao": 1899,
+    "editora": "Manjuba",
+    "total_exemplares": 1,
+    "autor": 3,
+    "categoria": 1
+  }
+},
+{
+  "model": "biblioteca.livro",
+  "pk": 6,
+  "fields": {
+    "titulo": "O Grande Inquisidor",
+    "isbn": "2347654321232",
+    "ano_publicacao": 1877,
+    "editora": "Companhia das Letras",
+    "total_exemplares": 1,
+    "autor": 5,
+    "categoria": 2
+  }
+},
+{
+  "model": "biblioteca.leitor",
+  "pk": 1,
+  "fields": {
+    "nome": "Vinicius Valerio",
+    "email": "vinicius@exemplo.com",
+    "matricula": "2026001",
+    "ativo": true
+  }
+},
+{
+  "model": "biblioteca.leitor",
+  "pk": 2,
+  "fields": {
+    "nome": "Maria Souza",
+    "email": "maria@exemplo.com",
+    "matricula": "2026002",
+    "ativo": true
+  }
+},
+{
+  "model": "biblioteca.emprestimo",
+  "pk": 1,
+  "fields": {
+    "livro": 4,
+    "leitor": 2,
+    "data_emprestimo": "2026-11-28",
+    "data_prevista_devolucao": "2026-12-12",
+    "data_devolucao": "2026-11-28"
+  }
+},
+{
+  "model": "biblioteca.emprestimo",
+  "pk": 2,
+  "fields": {
+    "livro": 4,
+    "leitor": 1,
+    "data_emprestimo": "2026-11-28",
+    "data_prevista_devolucao": "2026-12-12",
+    "data_devolucao": null
+  }
+},
+{
+  "model": "biblioteca.emprestimo",
+  "pk": 3,
+  "fields": {
+    "livro": 5,
+    "leitor": 2,
+    "data_emprestimo": "2026-11-28",
+    "data_prevista_devolucao": "2026-12-12",
+    "data_devolucao": "2026-11-28"
+  }
+},
+{
+  "model": "biblioteca.emprestimo",
+  "pk": 4,
+  "fields": {
+    "livro": 5,
+    "leitor": 1,
+    "data_emprestimo": "2026-11-28",
+    "data_prevista_devolucao": "2026-12-12",
+    "data_devolucao": "2026-11-28"
+  }
+}
+]
