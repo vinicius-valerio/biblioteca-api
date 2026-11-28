@@ -5,6 +5,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 
+from .filters import EmprestimoFilter, LivroFilter
 from .models import Autor, Categoria, Emprestimo, Leitor, Livro
 from .serializers import (
     AutorSerializer,
@@ -18,26 +19,45 @@ from .serializers import (
 class AutorViewSet(ModelViewSet):
     queryset = Autor.objects.all()
     serializer_class = AutorSerializer
+    filterset_fields = ("nacionalidade",)
+    search_fields = ("nome", "nacionalidade")
+    ordering_fields = ("nome", "data_nascimento")
+    ordering = ("nome",)
 
 
 class CategoriaViewSet(ModelViewSet):
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
+    search_fields = ("nome", "descricao")
+    ordering_fields = ("nome",)
+    ordering = ("nome",)
 
 
 class LivroViewSet(ModelViewSet):
     queryset = Livro.objects.select_related("autor", "categoria")
     serializer_class = LivroSerializer
+    filterset_class = LivroFilter
+    search_fields = ("titulo", "isbn", "editora", "autor__nome", "categoria__nome")
+    ordering_fields = ("titulo", "ano_publicacao", "editora", "autor__nome")
+    ordering = ("titulo",)
 
 
 class LeitorViewSet(ModelViewSet):
     queryset = Leitor.objects.all()
     serializer_class = LeitorSerializer
+    filterset_fields = ("ativo",)
+    search_fields = ("nome", "email", "matricula")
+    ordering_fields = ("nome", "matricula")
+    ordering = ("nome",)
 
 
 class EmprestimoViewSet(ModelViewSet):
     queryset = Emprestimo.objects.select_related("livro", "leitor")
     serializer_class = EmprestimoSerializer
+    filterset_class = EmprestimoFilter
+    search_fields = ("livro__titulo", "leitor__nome", "leitor__matricula")
+    ordering_fields = ("data_emprestimo", "data_prevista_devolucao", "data_devolucao")
+    ordering = ("-data_emprestimo",)
 
     @action(detail=True, methods=["post"])
     def devolver(self, request, pk=None):
