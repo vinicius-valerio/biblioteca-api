@@ -1,5 +1,6 @@
 from datetime import date
 
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -59,6 +60,15 @@ class EmprestimoViewSet(ModelViewSet):
     ordering_fields = ("data_emprestimo", "data_prevista_devolucao", "data_devolucao")
     ordering = ("-data_emprestimo",)
 
+    @extend_schema(
+        request=None,
+        responses={200: EmprestimoSerializer},
+        summary="Registra a devolução de um empréstimo",
+        description=(
+            "Grava a data de devolução com a data de hoje e libera o exemplar "
+            "para novos empréstimos. Responde 400 se o empréstimo já foi devolvido."
+        ),
+    )
     @action(detail=True, methods=["post"])
     def devolver(self, request, pk=None):
         emprestimo = self.get_object()
