@@ -294,8 +294,27 @@ um segundo pedido para o mesmo livro é recusado (`400`), a devolução é regis
 
 ## 8. URLs da aplicação publicada
 
-- API: `A PREENCHER`
-- Documentação: `A PREENCHER`
+A aplicação está publicada no PythonAnywhere e disponível para acesso externo:
+
+| Recurso | URL |
+|---|---|
+| API | https://viniciusvalerio.pythonanywhere.com/api/ |
+| Documentação (Swagger) | https://viniciusvalerio.pythonanywhere.com/api/docs/ |
+| Documentação (Redoc) | https://viniciusvalerio.pythonanywhere.com/api/redoc/ |
+| Esquema OpenAPI | https://viniciusvalerio.pythonanywhere.com/api/schema/ |
+| Django Admin | https://viniciusvalerio.pythonanywhere.com/admin/ |
+
+As credenciais de acesso ao Admin foram informadas na entrega pelo SIGAA e não
+constam neste repositório.
+
+O roteiro de testes também roda contra a aplicação publicada:
+
+```bash
+API=https://viniciusvalerio.pythonanywhere.com/api ./testar_api.sh
+```
+
+O ambiente publicado tem seu próprio banco de dados, criado pelas mesmas migrations
+e populado com a mesma fixture de exemplo descrita na seção 5.
 
 ## 9. Autor
 
